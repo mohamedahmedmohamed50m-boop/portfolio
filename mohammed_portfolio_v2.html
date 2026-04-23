@@ -1,0 +1,582 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --red:#E8181A; --red-dark:#B81214; --red-light:#FF3B3D;
+    --black:#0D0D0D; --offwhite:#F5F4F0; --gray:#8A8A8A;
+    --light-gray:#EFEFEF; --white:#FFFFFF;
+    --font-display:'Barlow Condensed',sans-serif;
+    --font-body:'DM Sans',sans-serif;
+  }
+  body { background:var(--white); font-family:var(--font-body); color:var(--black); overflow-x:hidden; }
+
+  /* NAV */
+  nav { display:flex; align-items:center; justify-content:space-between; padding:0 40px; height:62px; background:var(--black); position:sticky; top:0; z-index:100; }
+  .nav-logo { font-family:var(--font-display); font-size:26px; font-weight:900; color:var(--white); letter-spacing:1px; }
+  .nav-logo span { color:var(--red); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:13px; font-weight:500; letter-spacing:0.5px; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--white); }
+  .nav-actions { display:flex; align-items:center; gap:14px; }
+  .nav-cta { background:var(--red); color:var(--white); border:none; padding:8px 18px; border-radius:4px; font-family:var(--font-body); font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:7px; transition:background 0.2s; text-decoration:none; }
+  .nav-cta:hover { background:var(--red-light); }
+
+  /* HERO */
+  .hero { background:var(--black); display:grid; grid-template-columns:1fr 1fr; min-height:500px; overflow:hidden; position:relative; }
+  .hero::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(255,255,255,0.012) 80px,rgba(255,255,255,0.012) 81px); }
+  .hero-left { padding:60px 50px; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:2; }
+  .hero-tag { display:inline-block; background:var(--red); color:var(--white); font-size:11px; font-weight:600; letter-spacing:2px; padding:5px 12px; border-radius:2px; margin-bottom:22px; text-transform:uppercase; width:fit-content; }
+  .hero-title { font-family:var(--font-display); font-size:82px; font-weight:900; line-height:0.9; color:var(--white); text-transform:uppercase; margin-bottom:22px; }
+  .hero-title span { color:var(--red); }
+  .hero-sub { color:rgba(255,255,255,0.5); font-size:14px; line-height:1.7; max-width:380px; margin-bottom:36px; }
+  .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary { background:var(--red); color:var(--white); border:none; padding:13px 28px; border-radius:4px; font-family:var(--font-body); font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:var(--red-light); transform:translateY(-1px); }
+  .btn-outline { background:transparent; color:var(--white); border:1.5px solid rgba(255,255,255,0.25); padding:13px 28px; border-radius:4px; font-family:var(--font-body); font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-block; }
+  .btn-outline:hover { border-color:rgba(255,255,255,0.6); }
+  .hero-right { position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .hero-right::before { content:''; position:absolute; width:450px; height:450px; border-radius:50%; background:radial-gradient(circle,rgba(232,24,26,0.2) 0%,transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); }
+  .hero-stats { display:flex; gap:30px; margin-top:40px; }
+  .hero-stat .num { font-family:var(--font-display); font-size:30px; font-weight:900; color:var(--white); }
+  .hero-stat .num span { color:var(--red); }
+  .hero-stat .txt { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; margin-top:2px; }
+
+  /* HERO VISUAL */
+  .hero-visual { position:relative; z-index:2; width:80%; max-width:340px; }
+  .hv-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:24px; backdrop-filter:blur(10px); }
+  .hv-header { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+  .hv-avatar { width:44px; height:44px; border-radius:50%; background:var(--red); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:18px; font-weight:900; color:var(--white); }
+  .hv-name { font-family:var(--font-display); font-size:18px; font-weight:800; color:var(--white); text-transform:uppercase; }
+  .hv-role { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.5px; }
+  .hv-skill { margin-bottom:12px; }
+  .hv-skill-top { display:flex; justify-content:space-between; margin-bottom:6px; }
+  .hv-skill-name { font-size:12px; color:rgba(255,255,255,0.6); font-weight:500; }
+  .hv-skill-pct { font-family:var(--font-display); font-size:13px; font-weight:700; color:var(--red); }
+  .hv-bar { height:4px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+  .hv-bar-fill { height:100%; background:var(--red); border-radius:2px; }
+  .hv-location { display:flex; align-items:center; gap:6px; font-size:12px; color:rgba(255,255,255,0.35); margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.06); }
+  .hv-dot { width:8px; height:8px; background:#22c55e; border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* TICKER */
+  .ticker { background:var(--red); padding:11px 0; overflow:hidden; white-space:nowrap; }
+  .ticker-inner { display:inline-block; animation:ticker 28s linear infinite; font-family:var(--font-display); font-size:15px; font-weight:700; color:var(--white); letter-spacing:1px; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .ticker-sep { margin:0 24px; opacity:0.5; }
+
+  /* SECTION COMMON */
+  .section-wrap { padding:54px 40px; }
+  .section-wrap.gray-bg { background:var(--offwhite); }
+  .section-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:30px; }
+  .section-header h2 { font-family:var(--font-display); font-size:40px; font-weight:900; text-transform:uppercase; letter-spacing:1px; }
+  .section-header h2 span { color:var(--red); }
+  .sec-sub { font-size:13px; color:var(--gray); margin-top:4px; }
+
+  /* ABOUT / SUMMARY */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .about-card { background:var(--white); border:1px solid #EBEBEB; border-radius:10px; padding:32px; border-bottom:3px solid transparent; transition:all 0.25s; }
+  .about-card:hover { border-bottom-color:var(--red); transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.07); }
+  .about-card.full { grid-column:span 2; background:var(--black); color:var(--white); border-color:transparent; }
+  .about-card.full:hover { border-bottom-color:var(--red); }
+  .about-icon { width:48px; height:48px; border-radius:8px; background:#FEE8E8; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
+  .about-card.full .about-icon { background:rgba(232,24,26,0.15); }
+  .about-label { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--gray); margin-bottom:8px; }
+  .about-card.full .about-label { color:rgba(255,255,255,0.4); }
+  .about-title { font-family:var(--font-display); font-size:22px; font-weight:800; text-transform:uppercase; margin-bottom:10px; }
+  .about-card.full .about-title { color:var(--white); font-size:28px; }
+  .about-text { font-size:13.5px; color:var(--gray); line-height:1.75; }
+  .about-card.full .about-text { color:rgba(255,255,255,0.55); max-width:700px; font-size:14px; }
+
+  /* SKILLS */
+  .skills-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .skill-card { background:var(--white); border:1px solid #EBEBEB; border-radius:10px; padding:22px; text-align:center; border-bottom:3px solid transparent; transition:all 0.25s; }
+  .skill-card:hover { border-bottom-color:var(--red); transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,0.08); }
+  .skill-icon { width:52px; height:52px; border-radius:50%; background:#FEE8E8; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .skill-name { font-family:var(--font-display); font-size:18px; font-weight:800; text-transform:uppercase; margin-bottom:6px; }
+  .skill-bar-wrap { margin:12px 0; }
+  .skill-bar-bg { height:5px; background:var(--light-gray); border-radius:3px; overflow:hidden; }
+  .skill-bar-fill { height:100%; background:var(--red); border-radius:3px; transition:width 1s ease; }
+  .skill-pct { font-family:var(--font-display); font-size:20px; font-weight:900; color:var(--red); }
+
+  /* COMPETENCIES */
+  .comp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .comp-card { background:var(--white); border:1px solid #EBEBEB; border-radius:10px; padding:28px; border-bottom:3px solid transparent; transition:all 0.25s; }
+  .comp-card:hover { border-bottom-color:var(--red); transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,0.07); }
+  .comp-icon { width:48px; height:48px; border-radius:8px; background:#FEE8E8; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
+  .comp-title { font-family:var(--font-display); font-size:20px; font-weight:800; text-transform:uppercase; margin-bottom:8px; }
+  .comp-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .comp-tag { font-size:11px; background:var(--offwhite); color:var(--gray); padding:3px 10px; border-radius:2px; font-weight:500; }
+
+  /* PROJECT */
+  .project-banner { background:var(--black); border-radius:10px; display:grid; grid-template-columns:1fr auto; align-items:center; padding:44px 50px; overflow:hidden; position:relative; }
+  .project-banner::before { content:''; position:absolute; width:300px; height:300px; border-radius:50%; background:rgba(232,24,26,0.12); top:-80px; right:280px; }
+  .project-banner::after { content:''; position:absolute; width:200px; height:200px; border-radius:50%; background:rgba(232,24,26,0.07); bottom:-60px; left:200px; }
+  .proj-tag { display:inline-block; background:var(--red); color:var(--white); font-size:10px; font-weight:700; letter-spacing:2px; padding:4px 12px; border-radius:2px; text-transform:uppercase; margin-bottom:16px; }
+  .proj-title { font-family:var(--font-display); font-size:56px; font-weight:900; color:var(--white); text-transform:uppercase; line-height:0.95; margin-bottom:16px; }
+  .proj-title span { color:var(--red); }
+  .proj-desc { color:rgba(255,255,255,0.5); font-size:14px; line-height:1.7; max-width:450px; margin-bottom:24px; }
+  .proj-tech { display:flex; gap:8px; flex-wrap:wrap; }
+  .proj-tech span { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.6); font-size:11px; font-weight:600; padding:5px 14px; border-radius:2px; letter-spacing:0.5px; border:1px solid rgba(255,255,255,0.1); }
+  .proj-visual { position:relative; z-index:2; }
+  .proj-mockup { width:240px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; overflow:hidden; }
+  .proj-mock-bar { height:22px; background:#1a1a1a; border-bottom:1px solid rgba(255,255,255,0.05); display:flex; align-items:center; padding:0 10px; gap:5px; }
+  .pmb-dot { width:6px; height:6px; border-radius:50%; }
+  .pmb-dot.r{background:#c0392b;} .pmb-dot.y{background:#f39c12;} .pmb-dot.g{background:#27ae60;}
+  .proj-mock-body { padding:14px; }
+  .pm-chart { height:90px; display:flex; align-items:flex-end; gap:5px; margin-bottom:10px; }
+  .pm-bar { flex:1; background:rgba(232,24,26,0.25); border-radius:2px 2px 0 0; }
+  .pm-bar.hi { background:rgba(232,24,26,0.75); }
+  .pm-line { height:5px; background:rgba(255,255,255,0.06); border-radius:3px; margin-bottom:6px; }
+  .pm-line.s { width:65%; }
+
+  /* EDUCATION */
+  .edu-wrap { background:var(--offwhite); }
+  .edu-card { background:var(--white); border:1px solid #EBEBEB; border-radius:10px; padding:36px; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid var(--red); }
+  .edu-degree { font-family:var(--font-display); font-size:28px; font-weight:900; text-transform:uppercase; margin-bottom:6px; }
+  .edu-uni { font-size:14px; color:var(--gray); margin-bottom:12px; }
+  .edu-badge { display:inline-flex; align-items:center; gap:8px; background:#FEE8E8; color:var(--red); font-size:11px; font-weight:700; padding:6px 14px; border-radius:4px; letter-spacing:0.5px; text-transform:uppercase; }
+  .edu-right { text-align:center; }
+  .edu-year { font-family:var(--font-display); font-size:64px; font-weight:900; color:var(--light-gray); line-height:1; }
+  .edu-year-label { font-size:11px; color:var(--gray); letter-spacing:1px; text-transform:uppercase; }
+
+  /* TOOLS TICKER */
+  .tools-ticker { background:var(--offwhite); border-top:1px solid #EBEBEB; border-bottom:1px solid #EBEBEB; padding:18px 0; overflow:hidden; white-space:nowrap; }
+  .tools-ticker-inner { display:inline-block; animation:ticker 24s linear infinite; }
+  .tool-chip { display:inline-flex; align-items:center; gap:8px; background:var(--white); border:1px solid #EBEBEB; border-radius:30px; padding:7px 18px; margin:0 8px; font-size:13px; font-weight:600; color:var(--black); }
+  .tool-chip-dot { width:7px; height:7px; background:var(--red); border-radius:50%; }
+
+  /* LANGUAGES & SOFT SKILLS */
+  .ls-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .ls-card { background:var(--white); border:1px solid #EBEBEB; border-radius:10px; padding:28px; }
+  .ls-card h3 { font-family:var(--font-display); font-size:22px; font-weight:800; text-transform:uppercase; margin-bottom:18px; }
+  .ls-card h3 span { color:var(--red); }
+  .lang-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--light-gray); }
+  .lang-item:last-child { border:none; }
+  .lang-name { font-weight:600; font-size:14px; }
+  .lang-level { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; background:#FEE8E8; color:var(--red); padding:3px 10px; border-radius:2px; }
+  .soft-list { display:flex; flex-wrap:wrap; gap:8px; }
+  .soft-tag { display:flex; align-items:center; gap:6px; background:var(--offwhite); border-radius:4px; padding:8px 14px; font-size:13px; font-weight:500; }
+  .soft-tag::before { content:'✓'; color:var(--red); font-weight:700; font-size:12px; }
+
+  /* CONTACT BANNER */
+  .contact-banner { background:var(--red); padding:50px 40px; text-align:center; }
+  .contact-banner h2 { font-family:var(--font-display); font-size:54px; font-weight:900; color:var(--white); text-transform:uppercase; line-height:1; margin-bottom:12px; }
+  .contact-banner p { color:rgba(255,255,255,0.75); font-size:14px; margin-bottom:32px; }
+  .contact-cards { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .contact-card { background:rgba(255,255,255,0.12); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:20px 28px; text-align:center; min-width:180px; transition:all 0.2s; text-decoration:none; }
+  .contact-card:hover { background:rgba(255,255,255,0.22); transform:translateY(-3px); }
+  .contact-icon { font-size:22px; margin-bottom:8px; }
+  .contact-label { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:4px; }
+  .contact-val { font-size:13px; color:var(--white); font-weight:500; }
+
+  /* FOOTER */
+  .footer-main { background:var(--black); padding:40px; }
+  .footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08); margin-top:24px; flex-wrap:wrap; gap:12px; }
+  .footer-logo2 { font-family:var(--font-display); font-size:26px; font-weight:900; color:var(--white); }
+  .footer-logo2 span { color:var(--red); }
+  .footer-copy { font-size:12px; color:rgba(255,255,255,0.3); }
+  .footer-socials { display:flex; gap:10px; }
+  .soc-btn { width:34px; height:34px; border-radius:4px; border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.5); font-size:13px; cursor:pointer; transition:all 0.2s; text-decoration:none; }
+  .soc-btn:hover { border-color:var(--red); color:var(--white); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav { padding:0 20px; }
+    .nav-links { display:none; }
+    .hero { grid-template-columns:1fr; padding-bottom:40px; }
+    .hero-right { display:none; }
+    .hero-left { padding:50px 24px 30px; }
+    .hero-title { font-size:52px; }
+    .section-wrap { padding:40px 20px; }
+    .about-grid,.comp-grid,.skills-grid,.ls-grid { grid-template-columns:1fr; }
+    .about-card.full { grid-column:span 1; }
+    .project-banner { grid-template-columns:1fr; padding:32px 24px; }
+    .proj-visual { display:none; }
+    .proj-title { font-size:38px; }
+    .contact-banner { padding:40px 20px; }
+    .edu-card { flex-direction:column; gap:20px; text-align:center; }
+    .footer-main { padding:30px 20px; }
+  }
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">M<span>.</span>Ahmed</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="mailto:mohamedahmedmohamed50m@gmail.com" class="nav-cta">✉ Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Medical Software Developer · Health Informatics</div>
+    <h1 class="hero-title">Mohammed<br><span>Ahmed</span></h1>
+    <p class="hero-sub">Health Informatics student with strong abilities in data analysis, machine learning, UI/UX design, and web development. Building digital solutions that make healthcare smarter.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5<span>+</span></div><div class="txt">Technologies</div></div>
+      <div class="hero-stat"><div class="num">2<span>+</span></div><div class="txt">Years Learning</div></div>
+      <div class="hero-stat"><div class="num"><span>2028</span></div><div class="txt">Graduation</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hv-card">
+        <div class="hv-header">
+          <div class="hv-avatar">MA</div>
+          <div>
+            <div class="hv-name">Mohammed Ahmed</div>
+            <div class="hv-role">Health Informatics · Cairo, Egypt</div>
+          </div>
+        </div>
+        <div class="hv-skill">
+          <div class="hv-skill-top"><span class="hv-skill-name">HTML / CSS</span><span class="hv-skill-pct">95%</span></div>
+          <div class="hv-bar"><div class="hv-bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="hv-skill">
+          <div class="hv-skill-top"><span class="hv-skill-name">Python</span><span class="hv-skill-pct">85%</span></div>
+          <div class="hv-bar"><div class="hv-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="hv-skill">
+          <div class="hv-skill-top"><span class="hv-skill-name">UI/UX Design</span><span class="hv-skill-pct">90%</span></div>
+          <div class="hv-bar"><div class="hv-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="hv-skill">
+          <div class="hv-skill-top"><span class="hv-skill-name">SQL</span><span class="hv-skill-pct">80%</span></div>
+          <div class="hv-bar"><div class="hv-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="hv-location"><div class="hv-dot"></div>Available for opportunities · Cairo, Egypt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    Python <span class="ticker-sep">★</span> Machine Learning <span class="ticker-sep">★</span> HTML · CSS · JS <span class="ticker-sep">★</span> UI/UX Design <span class="ticker-sep">★</span> SQL <span class="ticker-sep">★</span> Healthcare Informatics <span class="ticker-sep">★</span> Data Analysis <span class="ticker-sep">★</span> Figma <span class="ticker-sep">★</span> n8n Automation <span class="ticker-sep">★</span> EMR · EHR · PACS <span class="ticker-sep">★</span>
+    Python <span class="ticker-sep">★</span> Machine Learning <span class="ticker-sep">★</span> HTML · CSS · JS <span class="ticker-sep">★</span> UI/UX Design <span class="ticker-sep">★</span> SQL <span class="ticker-sep">★</span> Healthcare Informatics <span class="ticker-sep">★</span> Data Analysis <span class="ticker-sep">★</span> Figma <span class="ticker-sep">★</span> n8n Automation <span class="ticker-sep">★</span> EMR · EHR · PACS <span class="ticker-sep">★</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section-wrap" id="about">
+  <div class="section-header">
+    <div>
+      <h2>About <span>Me</span></h2>
+      <div class="sec-sub">Who I am and what I do</div>
+    </div>
+  </div>
+  <div class="about-grid">
+    <div class="about-card full">
+      <div class="about-icon">🩺</div>
+      <div class="about-label">Professional Summary</div>
+      <div class="about-title">Health Informatics Student</div>
+      <div class="about-text">Health Informatics student with strong abilities in data analysis using Python and Kaggle, with academic experience in applying machine learning techniques. Skilled in UI/UX design, web development, and leveraging artificial intelligence tools. Proficient in database management (SQL) and analytical tools such as Microsoft Access and Excel.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">📊</div>
+      <div class="about-label">Focus Area</div>
+      <div class="about-title">Data &amp; Analysis</div>
+      <div class="about-text">Engaged in university projects focused on healthcare data analysis. Applied machine learning techniques to medical datasets for building prototype models.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🎨</div>
+      <div class="about-label">Creative Side</div>
+      <div class="about-title">Design &amp; Dev</div>
+      <div class="about-text">Designing user interfaces and experiences with Figma and Balsamiq. Developed web applications supporting digital health solutions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section-wrap gray-bg" id="skills">
+  <div class="section-header">
+    <div>
+      <h2>Technical <span>Skills</span></h2>
+      <div class="sec-sub">Proficiency across core technologies</div>
+    </div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+      <div class="skill-pct">95%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+      <div class="skill-pct">85%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+      <div class="skill-pct">80%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✏️</div>
+      <div class="skill-name">UI/UX Design</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+      <div class="skill-pct">70%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">ML &amp; AI</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+      <div class="skill-pct">75%</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💡</div>
+      <div class="skill-name">Problem Solving</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+      <div class="skill-pct">85%</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS TICKER -->
+<div class="tools-ticker">
+  <div class="tools-ticker-inner">
+    <span class="tool-chip"><span class="tool-chip-dot"></span>HTML5</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>CSS3</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>JavaScript</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Python</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Figma</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>VS Code</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Git</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>MySQL</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>MS Access</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Kaggle</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>n8n Automation</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Balsamiq</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Excel</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>HTML5</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>CSS3</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>JavaScript</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Python</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Figma</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>VS Code</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Git</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>MySQL</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>MS Access</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Kaggle</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>n8n Automation</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Balsamiq</span>
+    <span class="tool-chip"><span class="tool-chip-dot"></span>Excel</span>
+  </div>
+</div>
+
+<!-- COMPETENCIES -->
+<section class="section-wrap" id="competencies">
+  <div class="section-header">
+    <div>
+      <h2>Core <span>Competencies</span></h2>
+      <div class="sec-sub">What I specialize in</div>
+    </div>
+  </div>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-icon">📊</div>
+      <div class="comp-title">Data Science &amp; Analysis</div>
+      <p style="font-size:13px;color:var(--gray);line-height:1.7;">Python, Kaggle, Statistical Modeling, Data Visualization for healthcare datasets.</p>
+      <div class="comp-tags">
+        <span class="comp-tag">Python</span><span class="comp-tag">Kaggle</span><span class="comp-tag">Statistics</span><span class="comp-tag">Visualization</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">🤖</div>
+      <div class="comp-title">Machine Learning &amp; AI</div>
+      <p style="font-size:13px;color:var(--gray);line-height:1.7;">Applying ML algorithms to healthcare datasets for building prototype models.</p>
+      <div class="comp-tags">
+        <span class="comp-tag">Scikit-learn</span><span class="comp-tag">Modeling</span><span class="comp-tag">AI Tools</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">🌐</div>
+      <div class="comp-title">Web Development</div>
+      <p style="font-size:13px;color:var(--gray);line-height:1.7;">Building responsive digital health applications using HTML, CSS, and JavaScript.</p>
+      <div class="comp-tags">
+        <span class="comp-tag">HTML</span><span class="comp-tag">CSS</span><span class="comp-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">🎨</div>
+      <div class="comp-title">UI/UX &amp; Design</div>
+      <p style="font-size:13px;color:var(--gray);line-height:1.7;">Designing intuitive healthcare interfaces with Figma and Balsamiq.</p>
+      <div class="comp-tags">
+        <span class="comp-tag">Figma</span><span class="comp-tag">Balsamiq</span><span class="comp-tag">Wireframing</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">🗄️</div>
+      <div class="comp-title">Databases &amp; Tools</div>
+      <p style="font-size:13px;color:var(--gray);line-height:1.7;">SQL, Microsoft Access, Excel for data management and analytical workflows.</p>
+      <div class="comp-tags">
+        <span class="comp-tag">SQL</span><span class="comp-tag">MS Access</span><span class="comp-tag">Excel</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">🏥</div>
+      <div class="comp-title">Healthcare Systems</div>
+      <p style="font-size:13px;color:var(--gray);line-height:1.7;">EMR, EHR, HIS Support, and PACS (Radiology Imaging Systems).</p>
+      <div class="comp-tags">
+        <span class="comp-tag">EMR</span><span class="comp-tag">EHR</span><span class="comp-tag">PACS</span><span class="comp-tag">HIS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="section-wrap gray-bg" id="projects" style="padding-top:0;">
+  <div class="section-header" style="padding-top:54px;">
+    <div>
+      <h2>Featured <span>Project</span></h2>
+      <div class="sec-sub">Academic work & builds</div>
+    </div>
+  </div>
+  <div class="project-banner">
+    <div>
+      <div class="proj-tag">Academic Project</div>
+      <div class="proj-title">Health<br><span>Dashboard</span><br>Web App</div>
+      <div class="proj-desc">A responsive dashboard for monitoring patient data and statistics. Supports real-time visualization of healthcare metrics with an intuitive, accessible interface built for digital health solutions.</div>
+      <div class="proj-tech">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Chart.js</span>
+      </div>
+    </div>
+    <div class="proj-visual">
+      <div class="proj-mockup">
+        <div class="proj-mock-bar">
+          <div class="pmb-dot r"></div><div class="pmb-dot y"></div><div class="pmb-dot g"></div>
+        </div>
+        <div class="proj-mock-body">
+          <div class="pm-chart">
+            <div class="pm-bar" style="height:40%"></div>
+            <div class="pm-bar" style="height:65%"></div>
+            <div class="pm-bar hi" style="height:88%"></div>
+            <div class="pm-bar" style="height:55%"></div>
+            <div class="pm-bar" style="height:72%"></div>
+            <div class="pm-bar hi" style="height:95%"></div>
+            <div class="pm-bar" style="height:48%"></div>
+            <div class="pm-bar" style="height:60%"></div>
+          </div>
+          <div class="pm-line"></div>
+          <div class="pm-line s"></div>
+          <div class="pm-line"></div>
+          <div class="pm-line s"></div>
+          <div class="pm-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section-wrap edu-wrap" id="education">
+  <div class="section-header">
+    <div>
+      <h2>Education</h2>
+      <div class="sec-sub">Academic background</div>
+    </div>
+  </div>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">Bachelor's in Health Informatics Technology</div>
+      <div class="edu-uni">Borg Alarab Technological University · Cairo, Egypt</div>
+      <div class="edu-badge">⏳ Expected Graduation: 2028</div>
+    </div>
+    <div class="edu-right">
+      <div class="edu-year">2028</div>
+      <div class="edu-year-label">Expected Year</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES & SOFT SKILLS -->
+<section class="section-wrap">
+  <div class="section-header">
+    <div>
+      <h2>Languages &amp; <span>Soft Skills</span></h2>
+      <div class="sec-sub">Communication & personal strengths</div>
+    </div>
+  </div>
+  <div class="ls-grid">
+    <div class="ls-card">
+      <h3>Lang<span>uages</span></h3>
+      <div class="lang-item"><span class="lang-name">Arabic</span><span class="lang-level">Native</span></div>
+      <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">B2</span></div>
+    </div>
+    <div class="ls-card">
+      <h3>Soft <span>Skills</span></h3>
+      <div class="soft-list">
+        <span class="soft-tag">Communication</span>
+        <span class="soft-tag">Teamwork</span>
+        <span class="soft-tag">Time Management</span>
+        <span class="soft-tag">Creativity</span>
+        <span class="soft-tag">Problem Solving</span>
+        <span class="soft-tag">Fast Learner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-banner" id="contact">
+  <h2>Let's Work <span style="color:var(--black);">Together</span></h2>
+  <p>Open to internships, collaborations, and new opportunities in Health Informatics.</p>
+  <div class="contact-cards">
+    <a href="mailto:mohamedahmedmohamed50m@gmail.com" class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-val">mohamedahmedmohamed50m@gmail.com</div>
+    </a>
+    <a href="tel:+201066286002" class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div class="contact-label">Phone</div>
+      <div class="contact-val">+20 106 628 6002</div>
+    </a>
+    <a href="https://linkedin.com/in/mohammed-ahmed-50m" target="_blank" class="contact-card">
+      <div class="contact-icon">💼</div>
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-val">mohammed-ahmed-50m</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-main">
+  <div class="footer-bottom">
+    <div class="footer-logo2">M<span>.</span>Ahmed</div>
+    <div class="footer-copy">© 2026 Mohammed Ahmed Mohammed · Cairo, Egypt · Medical Software Developer</div>
+    <div class="footer-socials">
+      <a class="soc-btn" href="mailto:mohamedahmedmohamed50m@gmail.com">✉</a>
+      <a class="soc-btn" href="https://linkedin.com/in/mohammed-ahmed-50m" target="_blank">in</a>
+    </div>
+  </div>
+</footer>
